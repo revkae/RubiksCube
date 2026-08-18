@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bo4gundq221vv"]
+
+[ext_resource type="Script" uid="uid://cpo1e5s3f2bof" path="res://rubik.gd" id="1_b5hp2"]
+[ext_resource type="PackedScene" uid="uid://d1f031crtt8oj" path="res://part.tscn" id="2_s8ir4"]
+
+[node name="Rubik" type="Node3D" unique_id=1478656617]
+script = ExtResource("1_b5hp2")
+
+[node name="Right" parent="." unique_id=1029190141 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+color = null
+side = 2
+
+[node name="Left" parent="." unique_id=659033459 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+color = 2
+side = 2
+
+[node name="Forward" parent="." unique_id=2026223768 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+color = 1
+side = 2
+
+[node name="Back" parent="." unique_id=274648684 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+color = 3
+side = 2
+
+[node name="Top" parent="." unique_id=590677256 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+color = 4
+side = 2
+
+[node name="Bottom" parent="." unique_id=1586272313 node_paths=PackedStringArray("connected_sides") instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+color = 5
+side = 2
+connected_sides = [NodePath("../BottomTop"), NodePath("../BottomBottom"), NodePath("../BottomRight"), NodePath("../BottomLeft")]
+
+[node name="BottomTop" parent="." unique_id=1083220618 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+color = null
+side = null
+
+[node name="BottomBottom" parent="." unique_id=948525900 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1, 0)
+color = null
+side = null
+
+[node name="BottomRight" parent="." unique_id=846227215 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+color = null
+side = null
+
+[node name="BottomLeft" parent="." unique_id=639843017 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+color = null
+side = null

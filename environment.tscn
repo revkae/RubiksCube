@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://cdo5jaya47rbt"]
+
+[ext_resource type="PackedScene" uid="uid://bo4gundq221vv" path="res://rubik.tscn" id="1_0dwx2"]
+[ext_resource type="Script" uid="uid://555fd5biypf2" path="res://environment.gd" id="1_00014"]
+[ext_resource type="Script" uid="uid://c3r6rh0pns1f0" path="res://key_visualize.gd" id="2_7b2gm"]
+[ext_resource type="Script" uid="uid://vf1biurfawlc" path="res://camera.gd" id="3_g4tgr"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_7b2gm"]
+device = -1
+pressed = true
+keycode = 85
+unicode = 117
+
+[sub_resource type="Shortcut" id="Shortcut_7b2gm"]
+events = [SubResource("InputEventKey_7b2gm")]
+
+[node name="environment" type="Node3D" unique_id=810651278]
+script = ExtResource("1_00014")
+
+[node name="Rubik" parent="." unique_id=1478656617 instance=ExtResource("1_0dwx2")]
+
+[node name="Camera3D" type="Camera3D" parent="Rubik" unique_id=473615983]
+transform = Transform3D(0.93826956, 0.12298087, -0.32330486, 0, 0.93466353, 0.35553357, 0.3459051, -0.3335863, 0.8769663, -1.6049725, 2.3604264, 4.9735703)
+script = ExtResource("3_g4tgr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1976840478]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448158341]
+
+[node name="Control" type="Control" parent="." unique_id=852676358]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_7b2gm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=506974287]
+layout_mode = 1
+offset_right = 258.0
+offset_bottom = 435.63934
+offset_transform_enabled = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=319865091]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="U" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=653565116]
+layout_mode = 2
+size_flags_horizontal = 3
+shortcut = SubResource("Shortcut_7b2gm")
+text = "U"
+
+[node name="Shift + U" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=1487556875]
+custom_minimum_size = Vector2(97.67, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shift + U"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1166285165]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="D" type="Button" parent="Control/VBoxContainer/HBoxContainer2" unique_id=860180963]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "D"
+
+[node name="D2" type="Button" parent="Control/VBoxContainer/HBoxContainer2" unique_id=1857584737]
+custom_minimum_size = Vector2(97.67, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shift + D"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1456167364]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="R" type="Button" parent="Control/VBoxContainer/HBoxContainer3" unique_id=376968842]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "R
+"
+
+[node name="R2" type="Button" parent="Control/VBoxContainer/HBoxContainer3" unique_id=1359047509]
+custom_minimum_size = Vector2(97.67, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shift + R"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1038316525]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="L" type="Button" parent="Control/VBoxContainer/HBoxContainer4" unique_id=161017351]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "L
+
+"
+
+[node name="L2" type="Button" parent="Control/VBoxContainer/HBoxContainer4" unique_id=1285291320]
+custom_minimum_size = Vector2(97.67, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shift + L
+
+"
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=261664786]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="F" type="Button" parent="Control/VBoxContainer/HBoxContainer5" unique_id=221691293]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "F"
+
+[node name="F2" type="Button" parent="Control/VBoxContainer/HBoxContainer5" unique_id=1740623177]
+custom_minimum_size = Vector2(97.67, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shift + F"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=949309820]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="B" type="Button" parent="Control/VBoxContainer/HBoxContainer6" unique_id=1566026027]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "B
+"
+
+[node name="B2" type="Button" parent="Control/VBoxContainer/HBoxContainer6" unique_id=1370615072]
+custom_minimum_size = Vector2(97.67, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shift + B
+"
