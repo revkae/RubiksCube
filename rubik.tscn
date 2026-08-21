@@ -6,43 +6,85 @@
 [node name="Rubik" type="Node3D" unique_id=1478656617]
 script = ExtResource("1_b5hp2")
 
-[node name="Right" parent="." unique_id=1029190141 instance=ExtResource("2_s8ir4")]
+[node name="Right" parent="." unique_id=1029190141 node_paths=PackedStringArray("connected_sides") instance=ExtResource("2_s8ir4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
 side = 2
+connected_sides = [NodePath("../BottomRight"), NodePath("../TopRight"), NodePath("../ForwardRight"), NodePath("../BackRight")]
 
-[node name="Left" parent="." unique_id=659033459 instance=ExtResource("2_s8ir4")]
+[node name="Left" parent="." unique_id=659033459 node_paths=PackedStringArray("connected_sides") instance=ExtResource("2_s8ir4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
 color = 2
 side = 2
+connected_sides = [NodePath("../BottomLeft"), NodePath("../TopLeft"), NodePath("../ForwardLeft"), NodePath("../BackLeft")]
 
-[node name="Forward" parent="." unique_id=2026223768 instance=ExtResource("2_s8ir4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+[node name="Forward" parent="." unique_id=2026223768 node_paths=PackedStringArray("connected_sides") instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0192871)
+color = 1
+side = 2
+connected_sides = [NodePath("../ForwardLeft"), NodePath("../ForwardRight"), NodePath("../BottomForward"), NodePath("../TopForward")]
+
+[node name="ForwardLeft" parent="." unique_id=1935884373 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
 color = 1
 side = 2
 
-[node name="Back" parent="." unique_id=274648684 instance=ExtResource("2_s8ir4")]
+[node name="ForwardRight" parent="." unique_id=1845086906 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+color = 1
+side = 2
+
+[node name="Back" parent="." unique_id=274648684 node_paths=PackedStringArray("connected_sides") instance=ExtResource("2_s8ir4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 color = 3
 side = 2
+connected_sides = [NodePath("../BackLeft"), NodePath("../TopBack"), NodePath("../BackRight"), NodePath("../BottomBack")]
 
-[node name="Top" parent="." unique_id=590677256 instance=ExtResource("2_s8ir4")]
+[node name="BackLeft" parent="." unique_id=1775073229 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+color = 3
+side = 2
+
+[node name="BackRight" parent="." unique_id=1812150975 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+color = 3
+side = 2
+
+[node name="Top" parent="." unique_id=590677256 node_paths=PackedStringArray("connected_sides") instance=ExtResource("2_s8ir4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 color = 4
 side = 2
+connected_sides = [NodePath("../TopBack"), NodePath("../TopForward"), NodePath("../TopLeft"), NodePath("../TopLeft")]
 
-[node name="Bottom" parent="." unique_id=1586272313 instance=ExtResource("2_s8ir4")]
+[node name="TopBack" parent="." unique_id=730721056 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
+color = 4
+side = 2
+
+[node name="TopForward" parent="." unique_id=1723636563 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+color = 4
+side = 2
+
+[node name="TopLeft" parent="." unique_id=255051277 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
+
+[node name="TopRight" parent="." unique_id=1307708335 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+
+[node name="Bottom" parent="." unique_id=1586272313 node_paths=PackedStringArray("connected_sides") instance=ExtResource("2_s8ir4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 color = 5
 side = 2
+connected_sides = [NodePath("../BottomRight"), NodePath("../BottomLeft"), NodePath("../BottomForward"), NodePath("../BottomBack")]
 
-[node name="BottomTop" parent="." unique_id=1083220618 instance=ExtResource("2_s8ir4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
-
-[node name="BottomBottom" parent="." unique_id=948525900 instance=ExtResource("2_s8ir4")]
+[node name="BottomRight" parent="." unique_id=1083220618 instance=ExtResource("2_s8ir4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1, 0)
 
-[node name="BottomRight" parent="." unique_id=846227215 instance=ExtResource("2_s8ir4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+[node name="BottomLeft" parent="." unique_id=948525900 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, 0)
 
-[node name="BottomLeft" parent="." unique_id=639843017 instance=ExtResource("2_s8ir4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+[node name="BottomForward" parent="." unique_id=846227215 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 1)
+
+[node name="BottomBack" parent="." unique_id=639843017 instance=ExtResource("2_s8ir4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -1)

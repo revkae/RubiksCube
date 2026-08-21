@@ -26,6 +26,16 @@ script = ExtResource("3_g4tgr")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.136)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1976840478]
+transform = Transform3D(-0.53875667, 0, -0.8424614, 0, 1, 0, 0.8424614, 0, -0.53875667, 0, 0, -3.2707787)
+sky_mode = 1
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=644713950]
+transform = Transform3D(-0.53875667, 0, -0.8424614, 0.78812736, -0.35331175, -0.5040099, -0.2976515, -0.9355056, 0.19034906, 0, 0, -4.065697)
+sky_mode = 1
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=987502508]
+transform = Transform3D(-0.7347225, 0.20596203, 0.6463457, 0.55079615, -0.3750598, 0.74562323, 0.39598832, 0.9038307, 0.16212176, 0, 0, 2.3137639)
+sky_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448158341]
 

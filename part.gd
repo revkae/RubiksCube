@@ -17,6 +17,7 @@ var dict = {
 @export var connected_sides: Array[Node3D];
 
 var tween: Tween;
+var did_parent_changed: bool = false
 
 func _ready() -> void:
 	if not material_override:
@@ -24,6 +25,16 @@ func _ready() -> void:
 	
 	var mat = material_override as StandardMaterial3D;
 	mat.albedo_color = Color(dict.get(color, "ffffff"))
+
+func _process(delta: float) -> void:
+	if did_parent_changed && !tween.is_running():
+		for child in connected_sides:
+			var old_position = child.global_position
+			remove_child(child)
+			get_parent().add_child(child)
+			child.global_position = old_position
+		did_parent_changed = false	
+	pass
 
 func rotate_part(rotation, axis, event: InputEvent):
 	if tween and tween.is_running(): 
@@ -33,6 +44,15 @@ func rotate_part(rotation, axis, event: InputEvent):
 		rotation *= -1;
 	
 	tween = create_tween();
+	
+	print(connected_sides.size())
+	for child in connected_sides:
+		var old_position = child.global_position
+		child.get_parent().remove_child(child)
+		add_child(child)
+		child.global_position = old_position
+		did_parent_changed = true
+		print(child.name)
 	
 	if axis == Rotations.AXIS.X:
 		tween.tween_property(
