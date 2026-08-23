@@ -24,50 +24,6 @@ func _ready() -> void:
 	
 	var mat = material_override as StandardMaterial3D;
 	mat.albedo_color = Color(dict.get(color, "ffffff"))
-	
-func rotate_twins(axis, rotation):
-	var tween = create_tween()
-	var target_rad = deg_to_rad(rotation_deg)
-	
-	var initial_transforms = []
-	for part in connected_sides:
-		initial_transforms.append(part.global_transform)
-	
-	if axis == Rotations.AXIS.X:
-		for part in connected_sides:
-			var offset: Vector3 = part.global_position - global_position;
-			var part_tween: Tween;
-			part_tween.tween_property(
-			offset, 
-			"rotation", 
-			Vector3(self.rotation.x + deg_to_rad(rotation), self.rotation.y, self.rotation.z), 
-			0.3);
-			
-			part.global_position = global_position + offset;
-	elif axis == Rotations.AXIS.Y:
-		for part in connected_sides:
-			var offset: Vector3 = part.global_position - global_position;
-			var part_tween: Tween;
-			part_tween.tween_property(
-			offset, 
-			"rotation", 
-			Vector3(self.rotation.x, self.rotation.y + deg_to_rad(rotation, self.rotation.z), 
-			0.3);
-			
-			part.global_position = global_position + offset;
-	elif axis == Rotations.AXIS.Z:
-		for part in connected_sides:
-			var offset: Vector3 = part.global_position - global_position;
-			var part_tween: Tween;
-			part_tween.tween_property(
-			offset, 
-			"rotation", 
-			Vector3(self.rotation.x, self.rotation.y, self.rotation.z + deg_to_rad(rotation)), 
-			0.3);
-			
-			part.global_position = global_position + offset;
-		
-		
 
 func rotate_part(rotation, axis, event: InputEvent):
 	if tween and tween.is_running(): 

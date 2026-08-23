@@ -8,5 +8,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	rotate_x(0.001)
+	if Input.is_action_pressed("W"):
+		rotate_z(0.001)
+	if Input.is_action_pressed("S"):
+		rotate_z(-0.001)
+	if Input.is_action_pressed("A"):
+		rotate_z(-0.001)
 	
