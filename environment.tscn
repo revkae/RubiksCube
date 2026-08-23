@@ -19,11 +19,23 @@ script = ExtResource("1_00014")
 
 [node name="Rubik" parent="." unique_id=1478656617 instance=ExtResource("1_0dwx2")]
 
-[node name="Camera3D" type="Camera3D" parent="Rubik" unique_id=473615983]
-transform = Transform3D(0.93826956, 0.12298087, -0.32330486, 0, 0.93466353, 0.35553357, 0.3459051, -0.3335863, 0.8769663, -1.6049725, 2.3604264, 4.9735703)
+[node name="Pivot" type="Node3D" parent="Rubik" unique_id=1228026418]
 script = ExtResource("3_g4tgr")
 
+[node name="Camera3D" type="Camera3D" parent="Rubik/Pivot" unique_id=473615983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.136)
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1976840478]
+transform = Transform3D(-0.53875667, 0, -0.8424614, 0, 1, 0, 0.8424614, 0, -0.53875667, 0, 0, -3.2707787)
+sky_mode = 1
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=644713950]
+transform = Transform3D(-0.53875667, 0, -0.8424614, 0.78812736, -0.35331175, -0.5040099, -0.2976515, -0.9355056, 0.19034906, 0, 0, -4.065697)
+sky_mode = 1
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=987502508]
+transform = Transform3D(-0.7347225, 0.20596203, 0.6463457, 0.55079615, -0.3750598, 0.74562323, 0.39598832, 0.9038307, 0.16212176, 0, 0, 2.3137639)
+sky_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1448158341]
 

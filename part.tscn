@@ -6,6 +6,7 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_iflea"]
 material = SubResource("StandardMaterial3D_iflea")
+size = Vector3(1, 1, 1.0385742)
 
 [node name="Part" type="MeshInstance3D" unique_id=1029190141]
 mesh = SubResource("BoxMesh_iflea")
